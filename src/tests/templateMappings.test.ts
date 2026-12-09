@@ -1,71 +1,63 @@
 import { describe, it, expect } from 'vitest';
 import {
-  formatEnglishDate,
+  calculateElevenMonthEndDate,
   formatTamilDate,
-  getEffectiveFloor,
-  getEffectiveSalutation,
-  getRenterRelationship,
+  getDefaultRelationshipFromSalutation,
+  getEffectiveFloorTamil,
+  getTamilRelationship,
+  getTamilSalutation,
+  parseDDMMYYYY,
 } from '../lib/templateMappings';
 
-describe('templateMappings and localization', () => {
-  describe('date formatting', () => {
-    it('formats date into English legal form with ordinal', () => {
-      expect(formatEnglishDate('2026-10-17')).toBe('17th October 2026');
-      expect(formatEnglishDate('2026-01-01')).toBe('1st January 2026');
-      expect(formatEnglishDate('2026-05-02')).toBe('2nd May 2026');
-      expect(formatEnglishDate('2026-03-03')).toBe('3rd March 2026');
+describe('templateMappings and Tamil localization', () => {
+  describe('DD/MM/YYYY date parsing & Tamil month formatting', () => {
+    it('parses valid DD/MM/YYYY dates and rejects invalid ones', () => {
+      expect(parseDDMMYYYY('09/12/2026')).toEqual({ day: 9, month: 12, year: 2026 });
+      expect(parseDDMMYYYY('29/02/2024')).toEqual({ day: 29, month: 2, year: 2024 });
+      expect(parseDDMMYYYY('31/02/2026')).toBeNull();
+      expect(parseDDMMYYYY('2026-12-09')).toBeNull();
     });
 
-    it('formats date into Tamil legal form', () => {
-      expect(formatTamilDate('2026-10-17')).toBe('17 அக்டோபர் 2026');
-      expect(formatTamilDate('2026-01-01')).toBe('1 ஜனவரி 2026');
-    });
-  });
-
-  describe('floor translation', () => {
-    it('returns English floor names for English document', () => {
-      expect(getEffectiveFloor('Ground Floor', '', 'english')).toBe('Ground Floor');
-      expect(getEffectiveFloor('First Floor', '', 'english')).toBe('First Floor');
+    it('formats DD/MM/YYYY dates into Tamil month text', () => {
+      expect(formatTamilDate('09/12/2026')).toBe('09 டிசம்பர் 2026');
+      expect(formatTamilDate('01/01/2027')).toBe('01 ஜனவரி 2027');
+      expect(formatTamilDate('17/10/2026')).toBe('17 அக்டோபர் 2026');
     });
 
-    it('translates standard floors to Tamil for Tamil document', () => {
-      expect(getEffectiveFloor('Ground Floor', '', 'tamil')).toBe('தரைத்தளம்');
-      expect(getEffectiveFloor('First Floor', '', 'tamil')).toBe('முதல் தளம்');
-      expect(getEffectiveFloor('Second Floor', '', 'tamil')).toBe('இரண்டாம் தளம்');
-      expect(getEffectiveFloor('Third Floor', '', 'tamil')).toBe('மூன்றாம் தளம்');
-    });
-
-    it('preserves custom floor for Other', () => {
-      expect(getEffectiveFloor('Other', 'Penthouse', 'english')).toBe('Penthouse');
-      expect(getEffectiveFloor('Other', 'நான்காம் தளம்', 'tamil')).toBe('நான்காம் தளம்');
+    it('auto-calculates 11-month end date in DD/MM/YYYY', () => {
+      expect(calculateElevenMonthEndDate('01/01/2027')).toBe('30/11/2027');
+      expect(calculateElevenMonthEndDate('09/12/2026')).toBe('08/11/2027');
     });
   });
 
-  describe('salutation translation', () => {
-    it('translates salutations to Tamil', () => {
-      expect(getEffectiveSalutation('Mr.', 'tamil')).toBe('திரு.');
-      expect(getEffectiveSalutation('Mrs.', 'tamil')).toBe('திருமதி.');
-      expect(getEffectiveSalutation('Ms.', 'tamil')).toBe('செல்வி.');
+  describe('floor Tamil wording matching updated template PDF', () => {
+    it('maps standard floors to exact template Tamil strings', () => {
+      expect(getEffectiveFloorTamil('First Floor', '')).toBe('முதல் தளம்');
+      expect(getEffectiveFloorTamil('Second Floor', '')).toBe('இரண்டாவது தளம்');
+      expect(getEffectiveFloorTamil('Third Floor', '')).toBe('மூன்றாவது தளம்');
+      expect(getEffectiveFloorTamil('Ground Floor', '')).toBe('தரைத்தளம்');
     });
 
-    it('keeps salutations in English for English document', () => {
-      expect(getEffectiveSalutation('Mr.', 'english')).toBe('Mr.');
-      expect(getEffectiveSalutation('Mrs.', 'english')).toBe('Mrs.');
-      expect(getEffectiveSalutation('Ms.', 'english')).toBe('Ms.');
+    it('uses Tamil custom floor when Other is selected', () => {
+      expect(getEffectiveFloorTamil('Other', 'Fourth Floor', 'நான்காவது தளம்')).toBe(
+        'நான்காவது தளம்'
+      );
     });
   });
 
-  describe('renter relationship translation', () => {
-    it('returns மகன் for Mr. in Tamil and son in English', () => {
-      expect(getRenterRelationship('Mr.', 'tamil')).toBe('மகன்');
-      expect(getRenterRelationship('Mr.', 'english')).toBe('son');
+  describe('salutation & relationship helpers', () => {
+    it('maps salutations to Tamil', () => {
+      expect(getTamilSalutation('Mr.')).toBe('திரு.');
+      expect(getTamilSalutation('Mrs.')).toBe('திருமதி.');
+      expect(getTamilSalutation('Ms.')).toBe('செல்வி.');
     });
 
-    it('returns மகள் for Mrs. and Ms. in Tamil and daughter in English', () => {
-      expect(getRenterRelationship('Mrs.', 'tamil')).toBe('மகள்');
-      expect(getRenterRelationship('Ms.', 'tamil')).toBe('மகள்');
-      expect(getRenterRelationship('Mrs.', 'english')).toBe('daughter');
-      expect(getRenterRelationship('Ms.', 'english')).toBe('daughter');
+    it('maps renter salutation to default relationship and Tamil wording', () => {
+      expect(getDefaultRelationshipFromSalutation('Mr.')).toBe('son');
+      expect(getDefaultRelationshipFromSalutation('Mrs.')).toBe('daughter');
+      expect(getDefaultRelationshipFromSalutation('Ms.')).toBe('daughter');
+      expect(getTamilRelationship('son')).toBe('மகன்');
+      expect(getTamilRelationship('daughter')).toBe('மகள்');
     });
   });
 });

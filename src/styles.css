@@ -1,34 +1,35 @@
 /* ==========================================================================
-   Rental Agreement Generator - Modern, Accessible, Lightweight Styles
+   Tamil Rental Agreement — Senior-Friendly, High-Contrast Indian Website
    ========================================================================== */
 
 :root {
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Mukta Malar",
-    "Noto Sans Tamil", "Nirmala UI", "Latha", Helvetica, Arial, sans-serif;
-  --color-primary: #1e40af;
-  --color-primary-hover: #1d4ed8;
-  --color-primary-light: #eff6ff;
-  --color-bg: #f8fafc;
+  --font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --color-bg: #f6f4ef;
   --color-surface: #ffffff;
+  --color-surface-soft: #f9fafb;
+  --color-primary: #1e3a5f;
+  --color-primary-hover: #162c49;
+  --color-primary-light: #e8f0fa;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d5d57;
+  --color-accent-light: #e6f6f4;
   --color-border: #cbd5e1;
-  --color-border-focus: #3b82f6;
+  --color-border-strong: #94a3b8;
   --color-text-main: #0f172a;
-  --color-text-muted: #64748b;
-  --color-error: #dc2626;
+  --color-text-muted: #475569;
+  --color-error: #b91c1c;
   --color-error-bg: #fef2f2;
-  --color-error-border: #fecaca;
-  --color-success: #16a34a;
+  --color-error-border: #fca5a5;
+  --color-success: #15803d;
   --color-success-bg: #f0fdf4;
-  --color-success-border: #bbf7d0;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fde68a;
-  --color-warning-text: #b45309;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --color-success-border: #86efac;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --transition-fast: 50ms ease;
 }
 
 *,
@@ -39,210 +40,583 @@
   padding: 0;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   font-family: var(--font-family);
   background-color: var(--color-bg);
   color: var(--color-text-main);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  padding: 2rem 1rem;
+}
+
+.app-root {
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem 1rem;
+  font-size: 1.05rem;
+}
+
+.app-root.large-text-mode {
+  font-size: 1.22rem;
 }
 
 .app-container {
-  max-width: 860px;
+  max-width: 820px;
   margin: 0 auto;
 }
 
-/* Header */
+/* ==========================================================================
+   Header & Top Accessibility Controls
+   ========================================================================== */
+
 .app-header {
   text-align: center;
-  margin-bottom: 2rem;
-  padding: 0 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.top-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.segmented-control {
+  display: inline-flex;
+  background-color: #ffffff;
+  border: 2px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.seg-btn {
+  font-family: inherit;
+  font-size: 0.95em;
+  font-weight: 700;
+  padding: 0.45rem 1.05rem;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  min-height: 40px;
+}
+
+.seg-btn:hover {
+  color: var(--color-text-main);
+}
+
+.seg-btn-active {
+  background-color: var(--color-primary);
+  color: #ffffff !important;
 }
 
 .app-title {
-  font-size: 2rem;
+  font-size: 2em;
   font-weight: 700;
-  color: var(--color-text-main);
-  letter-spacing: -0.025em;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
   margin-bottom: 0.5rem;
+  line-height: 1.25;
 }
 
 .app-subtitle {
-  font-size: 1.05rem;
+  font-size: 1.02em;
   color: var(--color-text-muted);
-  max-width: 620px;
-  margin: 0 auto 0.75rem auto;
+  max-width: 640px;
+  margin: 0 auto 0.9rem auto;
 }
 
 .privacy-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  color: #047857;
-  background-color: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  padding: 0.35rem 0.8rem;
+  gap: 0.45rem;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: #065f46;
+  background-color: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 0.4rem 1rem;
   border-radius: 9999px;
-  font-weight: 500;
 }
 
-/* Form Sections */
-.rental-form {
+/* ==========================================================================
+   5-Step Visual Progress Stepper
+   ========================================================================== */
+
+.wizard-shell {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-}
-
-.form-section {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease;
-}
-
-.form-section:focus-within {
-  box-shadow: var(--shadow-md);
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-text-main);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.section-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  background-color: var(--color-primary);
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.section-help {
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  margin-bottom: 1rem;
-}
-
-/* Form Grid */
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
-@media (min-width: 640px) {
-  .form-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .full-width {
-    grid-column: 1 / -1;
-  }
+.stepper-nav {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stepper-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.stepper-count {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.95em;
+}
+
+.btn-reset-link {
+  font-family: inherit;
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-reset-link:hover {
+  background-color: #f1f5f9;
+  color: var(--color-text-main);
+}
+
+.stepper-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.stepper-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.stepper-btn:hover {
+  background-color: #f8fafc;
+}
+
+.stepper-circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92em;
+  background-color: #e2e8f0;
+  color: #475569;
+  transition: all var(--transition-fast);
+}
+
+.stepper-label {
+  font-size: 0.78em;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stepper-btn.is-active {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.stepper-btn.is-active .stepper-circle {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.stepper-btn.is-active .stepper-label {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.stepper-btn.is-done .stepper-circle {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.stepper-btn.is-done .stepper-label {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Wizard Card & Inputs
+   ========================================================================== */
+
+.wizard-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.wizard-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.step-icon {
+  font-size: 1.75rem;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.section-help {
+  font-size: 0.95em;
+  color: var(--color-text-muted);
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-grid-name-age {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .form-label {
-  font-size: 0.925rem;
-  font-weight: 600;
-  color: #334155;
+  font-size: 1.02em;
+  font-weight: 700;
+  color: var(--color-text-main);
 }
 
 .required-star {
   color: var(--color-error);
 }
 
-/* Form Inputs */
 .form-input,
 .form-select,
 .form-textarea {
   font-family: inherit;
-  font-size: 1rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--color-border);
+  font-size: 1.05em;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--color-border);
   border-radius: var(--radius-sm);
   background-color: #ffffff;
   color: var(--color-text-main);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   width: 100%;
-  min-height: 42px;
+  min-height: 54px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.salutation-input-group {
-  display: flex;
-  gap: 0.5rem;
-  align-items: stretch;
-  width: 100%;
-}
-
-.salutation-select {
-  width: 135px;
-  flex-shrink: 0;
-  font-weight: 500;
-}
-
-.relationship-indicator-badge {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  background-color: var(--color-primary-light);
-  border: 1px solid #bfdbfe;
-  padding: 0.2rem 0.65rem;
-  border-radius: 9999px;
+.form-textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
-}
-
-.form-input:disabled,
-.form-select:disabled,
-.form-textarea:disabled {
-  background-color: #f1f5f9;
-  cursor: not-allowed;
-  opacity: 0.7;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.16);
 }
 
 .input-error {
   border-color: var(--color-error) !important;
-  background-color: #fffafa;
+  background-color: #fff5f5;
 }
 
-.input-error:focus {
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+.error-message {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+  border-left: 4px solid var(--color-error);
+  padding: 0.45rem 0.75rem;
+  border-radius: 4px;
 }
 
-.form-textarea {
-  resize: vertical;
-  min-height: 80px;
+.field-hint {
+  font-size: 0.88em;
+  color: var(--color-text-muted);
 }
 
-/* Currency input */
+/* ==========================================================================
+   Indian DD/MM/YYYY Date Input
+   ========================================================================== */
+
+.date-card {
+  background-color: var(--color-surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.indian-date-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.1fr;
+  gap: 0.75rem;
+}
+
+.date-part {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.date-sublabel {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.date-select {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.date-preview-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.85rem;
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.92em;
+  color: var(--color-primary);
+}
+
+.date-preview-ddmm {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.date-preview-sep {
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   Big Tap Choice Buttons (Salutations, Son/Daughter, Floors)
+   ========================================================================== */
+
+.choice-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice-grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.choice-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choice-grid-floor {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+
+.choice-btn {
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.85rem 0.75rem;
+  min-height: 60px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.choice-btn:hover {
+  border-color: var(--color-primary);
+  background-color: #f8fafc;
+}
+
+.choice-btn-active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(30, 58, 95, 0.22);
+}
+
+.choice-btn-active .choice-sub {
+  color: #dbeafe;
+}
+
+.choice-main {
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.choice-sub {
+  font-size: 0.8em;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Live Editable Tamil Transliteration Box
+   ========================================================================== */
+
+.tamil-preview-box {
+  background-color: var(--color-accent-light);
+  border: 2px solid #99f6e4;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tamil-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tamil-preview-label {
+  font-size: 0.84em;
+  font-weight: 700;
+  color: #115e59;
+}
+
+.tamil-preview-status {
+  font-size: 0.76em;
+  font-weight: 600;
+  color: #0f766e;
+  background-color: #ffffff;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.tamil-edit-input {
+  background-color: #ffffff;
+  border-color: #5eead4;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+}
+
+/* Same as Owner Address Big Toggle */
+.same-address-btn {
+  font-family: inherit;
+  font-size: 1em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.same-address-btn:hover {
+  border-color: var(--color-accent);
+}
+
+.same-address-btn-active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-light);
+  color: #115e59;
+}
+
+.check-circle {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+.same-address-btn-active .check-circle {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Currency Input & Live Tamil Words Box
+   ========================================================================== */
+
 .currency-input-wrapper {
   position: relative;
   display: flex;
@@ -251,114 +625,56 @@ body {
 
 .currency-prefix {
   position: absolute;
-  left: 0.85rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
+  left: 1rem;
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--color-primary);
   pointer-events: none;
 }
 
 .currency-input {
-  padding-left: 2rem;
-}
-
-.preview-badge {
-  margin-top: 0.35rem;
-  padding: 0.4rem 0.75rem;
-  background-color: #f1f5f9;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  color: #1e293b;
-  border-left: 3px solid var(--color-primary);
-}
-
-.preview-formatted {
+  padding-left: 2.35rem;
   font-weight: 700;
-  color: var(--color-primary);
 }
 
-.preview-tamil {
-  color: #334155;
-  font-weight: 500;
-}
-
-/* Error messages */
-.error-message {
-  font-size: 0.825rem;
-  color: var(--color-error);
-  font-weight: 500;
-}
-
-/* Language selection radio cards */
-.radio-group {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .radio-group {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
-.radio-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 1px solid var(--color-border);
+.money-confirm-box {
+  background-color: var(--color-success-bg);
+  border: 2px solid var(--color-success-border);
   border-radius: var(--radius-sm);
-  cursor: pointer;
-  background-color: #ffffff;
-  transition: all 0.15s ease;
+  padding: 0.7rem 0.95rem;
 }
 
-.radio-label:hover {
-  border-color: #94a3b8;
-  background-color: #f8fafc;
+.money-confirm-num {
+  font-size: 1.15em;
+  font-weight: 800;
+  color: #14532d;
 }
 
-.radio-label.selected {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary-light);
-  box-shadow: 0 0 0 1px var(--color-primary);
-}
-
-.radio-label input[type="radio"] {
-  margin-top: 0.25rem;
-}
-
-.radio-content {
-  display: flex;
-  flex-direction: column;
-}
-
-.radio-title {
+.money-confirm-words {
+  font-size: 0.95em;
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--color-text-main);
+  color: #166534;
+  margin-top: 0.15rem;
 }
 
-.radio-subtitle {
-  font-size: 0.775rem;
-  color: var(--color-text-muted);
-  margin-top: 0.2rem;
-}
+/* ==========================================================================
+   Bottom Wizard Navigation Buttons
+   ========================================================================== */
 
-/* Actions */
-.form-actions {
+.wizard-footer-nav {
   display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
+  justify-content: space-between;
   align-items: center;
-  padding-top: 0.5rem;
+  gap: 1rem;
+  padding: 0.5rem 0;
 }
 
 .btn {
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
+  font-size: 1.05em;
+  font-weight: 700;
+  padding: 0.9rem 1.75rem;
+  min-height: 54px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   border: none;
@@ -366,7 +682,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  transition: all 0.15s ease;
+  transition: all var(--transition-fast);
 }
 
 .btn:disabled {
@@ -374,254 +690,205 @@ body {
   cursor: not-allowed;
 }
 
-.btn-secondary {
+.btn-nav-back {
   background-color: #ffffff;
-  color: #475569;
-  border: 1px solid var(--color-border);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background-color: #f1f5f9;
   color: var(--color-text-main);
+  border: 2px solid var(--color-border-strong);
 }
 
-.btn-primary {
+.btn-nav-back:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.btn-nav-next {
   background-color: var(--color-primary);
   color: #ffffff;
   box-shadow: var(--shadow-sm);
 }
 
-.btn-primary:hover:not(:disabled) {
+.btn-nav-next:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
-  box-shadow: var(--shadow-md);
 }
 
-.btn-arrow {
-  font-size: 1.1rem;
-  transition: transform 0.15s ease;
+/* ==========================================================================
+   Step 5: Review & Big Download Actions
+   ========================================================================== */
+
+.final-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
-.btn-primary:hover:not(:disabled) .btn-arrow {
-  transform: translateX(3px);
+.btn-big-action {
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Spinner */
-.spinner {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+.btn-big-pdf {
+  background-color: var(--color-primary);
+  color: #ffffff;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.btn-big-pdf:hover {
+  background-color: var(--color-primary-hover);
 }
 
-/* Alerts */
-.alert {
+.btn-big-word {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-big-word:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-big-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.btn-big-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.btn-big-title {
+  font-size: 1.08em;
+  font-weight: 700;
+}
+
+.btn-big-sub {
+  font-size: 0.82em;
+  opacity: 0.9;
+}
+
+.stamp-tip-box {
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: 1rem 1.25rem;
+  gap: 0.65rem;
+  padding: 0.95rem 1.1rem;
+  background-color: #fffbeb;
+  border: 2px solid #fcd34d;
+  border-radius: var(--radius-sm);
+  color: #78350f;
+  font-size: 0.92em;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.review-section {
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.review-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.review-section-head h3 {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.btn-edit-link {
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-edit-link:hover {
+  background-color: #dbeafe;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.review-list dt {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.review-list dd {
+  font-size: 0.98em;
+  font-weight: 600;
+  color: var(--color-text-main);
+  word-break: break-word;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
   border-radius: var(--radius-sm);
 }
 
 .alert-error {
   background-color: var(--color-error-bg);
-  border: 1px solid var(--color-error-border);
-  color: #991b1b;
+  border: 2px solid var(--color-error-border);
+  color: var(--color-error);
+  font-weight: 600;
 }
 
-.alert-icon {
-  font-size: 1.3rem;
-  line-height: 1;
-}
-
-.alert-title {
-  font-weight: 700;
-  font-size: 0.975rem;
-  margin-bottom: 0.2rem;
-}
-
-/* Download Cards */
-.download-section {
-  margin-top: 1rem;
-}
-
-.download-card {
-  background-color: var(--color-success-bg);
-  border: 1px solid var(--color-success-border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
-}
-
-.download-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-.success-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  background-color: var(--color-success);
-  color: #ffffff;
-  border-radius: 50%;
-  font-weight: 700;
-}
-
-.download-title {
-  font-size: 1.15rem;
-  color: #14532d;
-  font-weight: 700;
-}
-
-.download-subtitle {
-  font-size: 0.9rem;
-  color: #166534;
-}
-
-.download-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.download-action-group {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 1rem;
-  background-color: #ffffff;
-  border: 1px solid #dcfce7;
-  border-radius: var(--radius-md);
-}
-
-@media (min-width: 640px) {
-  .download-action-group {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.btn-download {
-  background-color: #ffffff;
-  border: 2px solid #16a34a;
-  color: #14532d;
-  padding: 0.85rem 1.15rem;
-  text-align: left;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-download:hover {
-  background-color: #dcfce7;
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.btn-pdf {
-  background-color: #ffffff;
-  border: 2px solid #2563eb;
-  color: #1e3a8a;
-  padding: 0.85rem 1.15rem;
-  text-align: left;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-pdf:hover {
-  background-color: #dbeafe;
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-.btn-download-tamil {
-  border-color: #0d9488;
-  color: #115e59;
-}
-
-.btn-download-tamil:hover {
-  background-color: #ccfbf1;
-}
-
-.btn-pdf-tamil {
-  border-color: #9333ea;
-  color: #581c87;
-}
-
-.btn-pdf-tamil:hover {
-  background-color: #f3e8ff;
-}
-
-.btn-icon {
-  font-size: 1.5rem;
-}
-
-.btn-text-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.btn-main-text {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.btn-sub-text {
-  font-size: 0.775rem;
-  opacity: 0.85;
-}
-
-.partial-warning {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  background-color: var(--color-warning-bg);
-  border: 1px solid var(--color-warning-border);
-  color: var(--color-warning-text);
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-}
-
-/* Footer */
 .app-footer {
   text-align: center;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
-  font-size: 0.85rem;
+  font-size: 0.88em;
 }
 
 /* ==========================================================================
-   Printable Document & PDF View Styles
+   Strict 3-Page A4 Printable Document Modal (Screen Preview)
    ========================================================================== */
 
 .printable-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(15, 23, 42, 0.75);
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.8);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem;
   z-index: 9999;
   overflow-y: auto;
 }
@@ -629,9 +896,9 @@ body {
 .printable-modal-container {
   background-color: #ffffff;
   border-radius: var(--radius-md);
-  max-width: 900px;
+  max-width: 960px;
   width: 100%;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
 
@@ -639,347 +906,335 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.75rem;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
   background-color: #f8fafc;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.printable-modal-header h3 {
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.modal-sub {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
 }
 
 .printable-document-content {
-  padding: 2rem;
-  background-color: #e2e8f0;
+  padding: 1.5rem;
+  background-color: #cbd5e1;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.agreement-paper.tamil-doc {
+  font-family: "Nirmala UI", "Noto Sans Tamil", "Latha", sans-serif;
+  color: #000000;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: fit-content;
+  margin: 0 auto;
 }
 
-.agreement-paper {
+/* Fixed A4 sheet dimensions matching Tempate/Rental document template Tamil.pdf */
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 19mm 22mm 18mm 22mm;
   background-color: #ffffff;
-  width: 100%;
-  max-width: 800px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
-.english-doc {
-  font-family: "Times New Roman", Times, serif;
-}
-
-.tamil-doc {
-  font-family: "Nirmala UI", "Mukta Malar", "Noto Sans Tamil", "Latha", sans-serif;
-}
-
-.page {
-  padding: 1in;
-  min-height: 11in;
-  background-color: #ffffff;
-  margin-bottom: 2rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Top space for stamp paper (Page 1) */
+/* Top blank space on Page 1 for Stamp Paper (~5.25 in including top padding) */
 .stamp-paper-spacer {
-  height: 5.2in;
+  height: 114mm;
+  flex-shrink: 0;
 }
 
 .doc-title {
   text-align: center;
-  font-size: 1.35rem;
+  font-size: 14pt;
   font-weight: 700;
-  margin-bottom: 1.5rem;
   text-decoration: underline;
+  margin-bottom: 14pt;
+  line-height: 1.25;
 }
 
-.doc-heading {
-  font-size: 1.15rem;
+.doc-heading-left {
+  text-align: left;
+  font-size: 12.5pt;
   font-weight: 700;
-  margin-top: 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.clause-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-top: 1rem;
-  margin-bottom: 0.35rem;
+  text-decoration: underline;
+  margin-bottom: 12pt;
+  line-height: 1.25;
 }
 
 .doc-para {
-  font-size: 1.05rem;
-  line-height: 1.45;
+  font-size: 10.3pt;
+  line-height: 1.42;
   text-align: justify;
-  margin-bottom: 0.85rem;
+  margin-bottom: 10pt;
+}
+
+.doc-clause-list {
+  margin: 0;
+  padding-left: 20pt;
+  font-size: 10.3pt;
+  line-height: 1.4;
+  text-align: justify;
+}
+
+.doc-clause-list li {
+  margin-bottom: 8.5pt;
+  padding-left: 4pt;
+}
+
+.doc-closing-para {
+  margin-top: 8pt;
+  margin-bottom: 22pt;
 }
 
 .signature-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
+  gap: 14mm;
+  margin-bottom: 22pt;
+  font-size: 10.3pt;
+}
+
+.sig-party {
+  font-weight: 700;
+}
+
+.sig-role {
+  margin-bottom: 16pt;
 }
 
 .sig-line {
-  margin-top: 2.5rem;
+  font-weight: 500;
+}
+
+.witness-block {
+  font-size: 10.3pt;
+}
+
+.witness-heading {
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 10pt;
+}
+
+.witness-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+  margin-bottom: 10pt;
 }
 
 /* ==========================================================================
-   Print Media Styles (Direct Print-to-PDF fidelity)
+   Strict 3-Page A4 Print Media Rules (Zero Spillover Guaranteed)
    ========================================================================== */
+
 @media print {
   @page {
-    size: A4;
-    margin: 1in;
+    size: A4 portrait;
+    margin: 0;
   }
 
+  html,
   body {
+    width: 210mm;
     background-color: #ffffff !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
-  .no-print,
   .app-header,
-  .rental-form,
+  .wizard-shell,
   .app-footer,
+  .no-print,
   .printable-modal-header {
     display: none !important;
+  }
+
+  .app-root,
+  .app-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
   }
 
   .printable-modal-overlay {
     position: static !important;
     padding: 0 !important;
-    background-color: transparent !important;
+    margin: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
   }
 
   .printable-modal-container {
     box-shadow: none !important;
     border-radius: 0 !important;
-    max-width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
   }
 
   .printable-document-content {
     padding: 0 !important;
-    background-color: transparent !important;
+    margin: 0 !important;
+    background: transparent !important;
+    display: block !important;
+    overflow: visible !important;
   }
 
-  .agreement-paper {
+  .agreement-paper.tamil-doc {
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .a4-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: 19mm 22mm 18mm 22mm !important;
+    margin: 0 !important;
     box-shadow: none !important;
-    max-width: 100% !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
-  .page {
-    padding: 0 !important;
-    margin-bottom: 0 !important;
-    box-shadow: none !important;
-    min-height: auto !important;
+  .a4-page-1,
+  .a4-page-2 {
+    page-break-after: always !important;
+    break-after: page !important;
   }
 
-  .page-break-before {
-    page-break-before: always !important;
-    break-before: page !important;
+  .a4-page-3 {
+    page-break-after: auto !important;
+    break-after: auto !important;
   }
 
   .stamp-paper-spacer {
-    height: 5.2in !important;
+    height: 114mm !important;
   }
 }
 
 /* ==========================================================================
-   Mobile Dimension View Styles (max-width: 640px)
+   Mobile Responsive Layout (max-width: 680px)
    ========================================================================== */
-@media screen and (max-width: 640px) {
-  body {
-    padding: 0.75rem 0.5rem 2rem 0.5rem;
+
+@media screen and (max-width: 680px) {
+  .app-root {
+    padding: 0.75rem 0.65rem 6rem 0.65rem;
+    font-size: 1rem;
   }
 
-  .app-header {
-    margin-bottom: 1.25rem;
-    padding: 0 0.25rem;
+  .app-root.large-text-mode {
+    font-size: 1.15rem;
+  }
+
+  .top-controls-bar {
+    justify-content: center;
   }
 
   .app-title {
-    font-size: 1.45rem;
-    line-height: 1.25;
+    font-size: 1.55em;
   }
 
-  .app-subtitle {
-    font-size: 0.875rem;
-    margin-bottom: 0.6rem;
+  .stepper-nav {
+    padding: 0.75rem 0.65rem;
   }
 
-  .privacy-badge {
-    font-size: 0.75rem;
-    padding: 0.25rem 0.6rem;
+  .stepper-label {
+    font-size: 0.68em;
   }
 
-  .rental-form {
-    gap: 1.15rem;
+  .wizard-card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
   }
 
-  .form-section {
-    padding: 1.1rem 0.85rem;
-    border-radius: var(--radius-sm);
+  .wizard-card-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
   }
 
-  .section-title {
-    font-size: 1.05rem;
-    gap: 0.5rem;
-    margin-bottom: 0.9rem;
-    padding-bottom: 0.5rem;
-  }
-
-  .section-number {
-    width: 1.5rem;
-    height: 1.5rem;
-    font-size: 0.8rem;
-  }
-
-  .form-grid {
-    gap: 0.9rem;
-  }
-
-  .form-label {
-    font-size: 0.875rem;
-  }
-
-  .salutation-select {
-    width: 110px;
-    font-size: 0.875rem;
-    padding: 0.6rem 0.4rem;
-  }
-
-  .relationship-indicator-badge {
-    font-size: 0.725rem;
-    padding: 0.15rem 0.5rem;
-  }
-
-  .radio-label {
-    padding: 0.8rem 0.75rem;
-  }
-
-  .radio-title {
-    font-size: 0.9rem;
-  }
-
-  .radio-subtitle {
-    font-size: 0.725rem;
-  }
-
-  .form-actions {
-    flex-direction: column-reverse;
-    gap: 0.75rem;
-  }
-
-  .form-actions .btn {
-    width: 100%;
-    padding: 0.85rem 1rem;
-    font-size: 0.95rem;
-  }
-
-  /* Mobile Download Cards */
-  .download-card {
-    padding: 1.15rem 0.85rem;
-  }
-
-  .download-header {
-    margin-bottom: 1rem;
-    gap: 0.6rem;
-  }
-
-  .download-title {
-    font-size: 1.05rem;
-  }
-
-  .download-subtitle {
-    font-size: 0.825rem;
-  }
-
-  .download-action-group {
+  .form-grid-2,
+  .form-grid-name-age,
+  .final-actions-grid,
+  .review-grid {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
-    padding: 0.75rem;
   }
 
-  .btn-download,
-  .btn-pdf {
-    padding: 0.75rem 0.85rem;
-    font-size: 0.875rem;
+  .indian-date-grid {
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 0.45rem;
   }
 
-  .btn-main-text {
-    font-size: 0.875rem;
+  .date-select {
+    padding: 0.75rem 0.4rem;
+    font-size: 0.95em;
   }
 
-  .btn-sub-text {
-    font-size: 0.725rem;
+  /* Sticky Mobile Bottom Navigation Bar */
+  .wizard-footer-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-top: 2px solid var(--color-border);
+    padding: 0.75rem 1rem;
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
   }
 
-  /* Mobile Printable Modal View */
+  .wizard-footer-nav .btn {
+    flex: 1;
+    padding: 0.85rem 1rem;
+  }
+
+  /* Mobile Print Modal */
   .printable-modal-overlay {
     padding: 0;
-    align-items: stretch;
   }
 
   .printable-modal-container {
     border-radius: 0;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
 
   .printable-modal-header {
-    padding: 0.85rem 1rem;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
+    padding: 0.9rem 1rem;
   }
 
-  .printable-modal-header h3 {
-    font-size: 1rem;
-  }
-
-  .printable-modal-header > div:last-child {
-    display: flex;
-    gap: 0.5rem;
+  .modal-actions {
     width: 100%;
   }
 
-  .printable-modal-header .btn {
+  .modal-actions .btn {
     flex: 1;
-    padding: 0.65rem 0.5rem;
-    font-size: 0.875rem;
+    padding: 0.75rem 0.65rem;
+    font-size: 0.95rem;
   }
 
   .printable-document-content {
-    padding: 0.5rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    flex: 1;
-  }
-
-  .agreement-paper {
-    font-size: 0.9rem;
-  }
-
-  .page {
-    padding: 0.6in 0.4in;
-    min-height: auto;
-  }
-
-  .stamp-paper-spacer {
-    height: 3.5in;
-  }
-
-  .doc-title {
-    font-size: 1.15rem;
-    margin-bottom: 1rem;
-  }
-
-  .doc-para {
-    font-size: 0.95rem;
-    line-height: 1.45;
-  }
-
-  .signature-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.75rem;
+    justify-content: flex-start;
   }
 }
-

@@ -1,104 +1,79 @@
 import { describe, it, expect } from 'vitest';
-import { validateForm, isFormValid } from '../lib/validation';
+import { validateForm, validateStep, isFormValid } from '../lib/validation';
 import type { RentalFormData } from '../types/rentalAgreement';
 
 describe('validation', () => {
   const validData: RentalFormData = {
-    agreementDate: '2026-10-17',
-    startDate: '2026-11-01',
-    endDate: '2027-09-30',
+    agreementDate: '09/12/2026',
+    startDate: '01/01/2027',
+    endDate: '30/11/2027',
+    ownerSalutation: 'Mr.',
     ownerName: 'S. Ramanathan',
-    ownerAge: '52',
+    ownerNameTa: 'எஸ். ராமநாதன்',
+    ownerAge: '58',
     ownerAddress: 'No. 12, 1st Cross, Anna Nagar, Chennai - 600040',
+    ownerAddressTa: 'எண். 12, 1வது குறுக்குத் தெரு, அண்ணா நகர், சென்னை - 600040',
     renterSalutation: 'Mr.',
     renterName: 'மு. கார்த்திக்',
+    renterNameTa: 'மு. கார்த்திக்',
     renterAge: '30',
-    renterAddress: 'No. 45, Gandhi Street, Madurai - 625001',
+    renterRelationship: 'son',
     parentSalutation: 'Mr.',
     parentName: 'கே. முருகன்',
+    parentNameTa: 'கே. முருகன்',
+    renterAddress: 'No. 45, Gandhi Street, Madurai - 625001',
+    renterAddressTa: 'எண். 45, காந்தி தெரு, மதுரை - 625001',
     propertyAddress: 'No. 12, 1st Cross, Anna Nagar, Chennai - 600040',
+    propertyAddressTa: 'எண். 12, 1வது குறுக்குத் தெரு, அண்ணா நகர், சென்னை - 600040',
+    sameAsOwnerAddress: true,
     houseFloor: 'First Floor',
     customFloor: '',
+    customFloorTa: '',
     advanceAmount: '50000',
     rentAmount: '12000',
-    language: 'both',
   };
 
-  it('passes validation with complete and valid data', () => {
+  it('passes full validation with valid DD/MM/YYYY data', () => {
     const errors = validateForm(validData);
     expect(isFormValid(errors)).toBe(true);
-    expect(Object.keys(errors)).toHaveLength(0);
   });
 
-  it('accepts Tamil Unicode names without error', () => {
-    const data: RentalFormData = {
-      ...validData,
-      ownerName: 'சுந்தரம் பிள்ளை',
-      renterName: 'அருண் குமார்',
-      parentName: 'சுப்பிரமணியன்',
-    };
-    const errors = validateForm(data);
-    expect(errors.ownerName).toBeUndefined();
-    expect(errors.renterName).toBeUndefined();
-    expect(errors.parentName).toBeUndefined();
+  it('rejects invalid DD/MM/YYYY dates in Step 1', () => {
+    expect(validateStep(1, { ...validData, agreementDate: '31/02/2026' }).agreementDate).toBeDefined();
+    expect(validateStep(1, { ...validData, startDate: '2026-12-09' }).startDate).toBeDefined();
+    expect(validateStep(1, { ...validData, endDate: '' }).endDate).toBeDefined();
   });
 
-  it('rejects empty or whitespace-only names', () => {
-    const data: RentalFormData = {
-      ...validData,
-      ownerName: '   ',
-      renterName: '',
-      parentName: ' \t\n ',
-    };
-    const errors = validateForm(data);
-    expect(errors.ownerName).toBeDefined();
-    expect(errors.renterName).toBeDefined();
-    expect(errors.parentName).toBeDefined();
+  it('validates Step 2 owner details', () => {
+    expect(validateStep(2, { ...validData, ownerName: '', ownerNameTa: '' }).ownerName).toBeDefined();
+    expect(validateStep(2, { ...validData, ownerAge: '0' }).ownerAge).toBeDefined();
+    expect(validateStep(2, { ...validData, ownerAge: '150' }).ownerAge).toBeDefined();
+    expect(validateStep(2, { ...validData, ownerAddress: '', ownerAddressTa: '' }).ownerAddress).toBeDefined();
   });
 
-  it('validates property address', () => {
-    expect(validateForm({ ...validData, propertyAddress: '' }).propertyAddress).toBeDefined();
-    expect(validateForm({ ...validData, propertyAddress: 'Plot 4, KK Nagar' }).propertyAddress).toBeUndefined();
+  it('validates Step 3 renter details', () => {
+    expect(validateStep(3, { ...validData, renterName: '', renterNameTa: '' }).renterName).toBeDefined();
+    expect(validateStep(3, { ...validData, parentName: '', parentNameTa: '' }).parentName).toBeDefined();
+    expect(validateStep(3, { ...validData, renterAge: '-4' }).renterAge).toBeDefined();
+    expect(validateStep(3, { ...validData, renterAddress: '', renterAddressTa: '' }).renterAddress).toBeDefined();
   });
 
-  it('validates agreement dates', () => {
-    expect(validateForm({ ...validData, agreementDate: '' }).agreementDate).toBeDefined();
-    expect(validateForm({ ...validData, startDate: '' }).startDate).toBeDefined();
-    expect(validateForm({ ...validData, endDate: '' }).endDate).toBeDefined();
+  it('validates Step 4 property, floor, and currency amounts', () => {
+    expect(validateStep(4, { ...validData, houseFloor: '' }).houseFloor).toBeDefined();
+    expect(
+      validateStep(4, { ...validData, houseFloor: 'Other', customFloor: '', customFloorTa: '' }).customFloor
+    ).toBeDefined();
+    expect(
+      validateStep(4, { ...validData, houseFloor: 'Other', customFloor: 'Fourth Floor' }).customFloor
+    ).toBeUndefined();
+
+    expect(validateStep(4, { ...validData, advanceAmount: '0' }).advanceAmount).toBeDefined();
+    expect(validateStep(4, { ...validData, rentAmount: 'abc' }).rentAmount).toBeDefined();
+    expect(validateStep(4, { ...validData, advanceAmount: '50,000' }).advanceAmount).toBeUndefined();
   });
 
-  it('validates ages as positive integers', () => {
-    expect(validateForm({ ...validData, ownerAge: '45' }).ownerAge).toBeUndefined();
-    expect(validateForm({ ...validData, renterAge: '18' }).renterAge).toBeUndefined();
-
-    expect(validateForm({ ...validData, ownerAge: '0' }).ownerAge).toBeDefined();
-    expect(validateForm({ ...validData, ownerAge: '-5' }).ownerAge).toBeDefined();
-    expect(validateForm({ ...validData, ownerAge: '35.5' }).ownerAge).toBeDefined();
-    expect(validateForm({ ...validData, ownerAge: 'abc' }).ownerAge).toBeDefined();
-  });
-
-  it('validates monetary amounts as positive whole numbers', () => {
-    expect(validateForm({ ...validData, advanceAmount: '50000' }).advanceAmount).toBeUndefined();
-    expect(validateForm({ ...validData, advanceAmount: '50,000' }).advanceAmount).toBeUndefined();
-    expect(validateForm({ ...validData, rentAmount: '12,000' }).rentAmount).toBeUndefined();
-
-    expect(validateForm({ ...validData, advanceAmount: '0' }).advanceAmount).toBeDefined();
-    expect(validateForm({ ...validData, advanceAmount: '-5000' }).advanceAmount).toBeDefined();
-    expect(validateForm({ ...validData, advanceAmount: 'abc' }).advanceAmount).toBeDefined();
-  });
-
-  it('validates floor selection and conditional custom floor', () => {
-    expect(validateForm({ ...validData, houseFloor: '' }).houseFloor).toBeDefined();
-    expect(validateForm({ ...validData, houseFloor: 'Ground Floor' }).houseFloor).toBeUndefined();
-
-    const missingCustom = validateForm({ ...validData, houseFloor: 'Other', customFloor: '  ' });
-    expect(missingCustom.customFloor).toBeDefined();
-
-    const validCustom = validateForm({
-      ...validData,
-      houseFloor: 'Other',
-      customFloor: 'Fourth Floor (Penthouse)',
-    });
-    expect(validCustom.customFloor).toBeUndefined();
+  it('returns Tamil error messages when UI language is ta', () => {
+    const errs = validateStep(2, { ...validData, ownerName: '', ownerNameTa: '' }, 'ta');
+    expect(errs.ownerName).toContain('பெயரை');
   });
 });

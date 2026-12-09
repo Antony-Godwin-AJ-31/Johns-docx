@@ -1,26 +1,31 @@
 import React, { useState } from 'react';
+import type { UiCopy } from '../lib/i18n';
+import { createInitialFormData } from '../lib/templateMappings';
+import { isFormValid, validateForm, validateStep } from '../lib/validation';
 import type {
   RentalFormData,
+  UiLanguage,
   ValidationErrors,
-  GenerationResult,
 } from '../types/rentalAgreement';
-import { INITIAL_FORM_DATA } from '../types/rentalAgreement';
-import { validateForm, isFormValid } from '../lib/validation';
-import { generateDocument } from '../lib/generateDocument';
-import { OwnerDetails } from './OwnerDetails';
-import { RenterDetails } from './RenterDetails';
-import { PropertyDetails } from './PropertyDetails';
-import { FinancialDetails } from './FinancialDetails';
 import { AgreementDates } from './AgreementDates';
-import { LanguageSelector } from './LanguageSelector';
-import { DownloadActions } from './DownloadActions';
+import { OwnerDetails } from './OwnerDetails';
+import { PropertyDetails } from './PropertyDetails';
+import { RenterDetails } from './RenterDetails';
+import { ReviewAndDownload } from './ReviewAndDownload';
 
-export const RentalForm: React.FC = () => {
-  const [formData, setFormData] = useState<RentalFormData>(INITIAL_FORM_DATA);
+interface RentalFormProps {
+  uiLang: UiLanguage;
+  copy: UiCopy;
+}
+
+const TOTAL_STEPS = 5;
+
+export const RentalForm: React.FC<RentalFormProps> = ({ uiLang, copy }) => {
+  const [step, setStep] = useState<number>(1);
+  const [formData, setFormData] = useState<RentalFormData>(() =>
+    createInitialFormData()
+  );
   const [errors, setErrors] = useState<ValidationErrors>({});
-  const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [generationError, setGenerationError] = useState<string | null>(null);
-  const [generationResult, setGenerationResult] = useState<GenerationResult | null>(null);
 
   const handleFieldChange = <K extends keyof RentalFormData>(
     field: K,
@@ -36,41 +41,18 @@ export const RentalForm: React.FC = () => {
     }
   };
 
-  const handleReset = () => {
-    const hasData =
-      Boolean(formData.ownerName.trim()) ||
-      Boolean(formData.renterName.trim()) ||
-      Boolean(formData.advanceAmount.trim());
-
-    if (hasData) {
-      const confirmReset = window.confirm(
-        'Are you sure you want to reset the form? All entered details will be cleared.'
-      );
-      if (!confirmReset) return;
-    }
-
-    setFormData(INITIAL_FORM_DATA);
-    setErrors({});
-    setGenerationError(null);
-    setGenerationResult(null);
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isGenerating) return;
+  const handleNext = () => {
+    if (step >= TOTAL_STEPS) return;
 
-    setGenerationError(null);
-    setGenerationResult(null);
-
-    const validationErrors = validateForm(formData);
-    setErrors(validationErrors);
-
-    if (!isFormValid(validationErrors)) {
-      setGenerationError(
-        'Please correct the highlighted errors before generating the document.'
-      );
-      const firstErrorKey = Object.keys(validationErrors)[0];
-      const el = document.getElementById(firstErrorKey);
+    const stepErrors = validateStep(step, formData, uiLang);
+    if (!isFormValid(stepErrors)) {
+      setErrors(stepErrors);
+      const firstKey = Object.keys(stepErrors)[0];
+      const el = document.getElementById(firstKey);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         el.focus();
@@ -78,121 +60,178 @@ export const RentalForm: React.FC = () => {
       return;
     }
 
-    setIsGenerating(true);
+    setErrors({});
+    setStep((prev) => Math.min(TOTAL_STEPS, prev + 1));
+    scrollToTop();
+  };
 
-    try {
-      const result = await generateDocument(formData);
-      setGenerationResult(result);
+  const handleBack = () => {
+    setErrors({});
+    setStep((prev) => Math.max(1, prev - 1));
+    scrollToTop();
+  };
 
-      if (!result.success) {
-        setGenerationError(
-          result.error || 'Failed to generate document. Please try again.'
-        );
-      }
-    } catch (err) {
-      setGenerationError(
-        err instanceof Error
-          ? err.message
-          : 'An unexpected error occurred during document generation.'
-      );
-    } finally {
-      setIsGenerating(false);
+  const handleStepClick = (targetStep: number) => {
+    if (targetStep === step) return;
+    // Allow going back freely; validate intermediate steps if jumping forward
+    if (targetStep < step) {
+      setErrors({});
+      setStep(targetStep);
+      scrollToTop();
+      return;
     }
+
+    for (let s = step; s < targetStep; s += 1) {
+      const sErrors = validateStep(s, formData, uiLang);
+      if (!isFormValid(sErrors)) {
+        setStep(s);
+        setErrors(sErrors);
+        return;
+      }
+    }
+
+    if (targetStep === TOTAL_STEPS) {
+      const allErrors = validateForm(formData, uiLang);
+      if (!isFormValid(allErrors)) {
+        setErrors(allErrors);
+        return;
+      }
+    }
+
+    setErrors({});
+    setStep(targetStep);
+    scrollToTop();
+  };
+
+  const handleReset = () => {
+    const hasData =
+      Boolean(formData.ownerName.trim()) ||
+      Boolean(formData.renterName.trim()) ||
+      Boolean(formData.advanceAmount.trim());
+
+    if (hasData && !window.confirm(copy.resetConfirm)) {
+      return;
+    }
+
+    setFormData(createInitialFormData());
+    setErrors({});
+    setStep(1);
+    scrollToTop();
   };
 
   return (
-    <form className="rental-form" onSubmit={handleSubmit} noValidate>
-      {generationError && (
-        <div className="alert alert-error" role="alert">
-          <span className="alert-icon">⚠️</span>
-          <div className="alert-content">
-            <h4 className="alert-title">Unable to generate document</h4>
-            <p>{generationError}</p>
-          </div>
+    <div className="wizard-shell">
+      {/* 5-Step Visual Progress Bar */}
+      <nav className="stepper-nav" aria-label="Form steps">
+        <div className="stepper-meta">
+          <span className="stepper-count">{copy.stepOf(step, TOTAL_STEPS)}</span>
+          <button type="button" className="btn-reset-link" onClick={handleReset}>
+            ↺ {copy.startOverBtn}
+          </button>
         </div>
-      )}
 
-      {/* Agreement Dates & Duration */}
-      <AgreementDates
-        formData={formData}
-        errors={errors}
-        onChange={handleFieldChange}
-        disabled={isGenerating}
-      />
+        <ol className="stepper-list">
+          {copy.steps.map((label, idx) => {
+            const stepNum = idx + 1;
+            const isActive = stepNum === step;
+            const isDone = stepNum < step;
+            return (
+              <li key={label} className="stepper-item">
+                <button
+                  type="button"
+                  className={`stepper-btn ${isActive ? 'is-active' : ''} ${
+                    isDone ? 'is-done' : ''
+                  }`}
+                  onClick={() => handleStepClick(stepNum)}
+                  aria-current={isActive ? 'step' : undefined}
+                >
+                  <span className="stepper-circle">
+                    {isDone ? '✓' : stepNum}
+                  </span>
+                  <span className="stepper-label">{label}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
 
-      {/* Section 1: Owner Details */}
-      <OwnerDetails
-        formData={formData}
-        errors={errors}
-        onChange={handleFieldChange}
-        disabled={isGenerating}
-      />
+      {/* Active Step Content */}
+      <div className="wizard-body">
+        {step === 1 && (
+          <AgreementDates
+            formData={formData}
+            errors={errors}
+            onChange={handleFieldChange}
+            uiLang={uiLang}
+            copy={copy}
+          />
+        )}
 
-      {/* Section 2: Renter Details */}
-      <RenterDetails
-        formData={formData}
-        errors={errors}
-        onChange={handleFieldChange}
-        disabled={isGenerating}
-      />
+        {step === 2 && (
+          <OwnerDetails
+            formData={formData}
+            errors={errors}
+            onChange={handleFieldChange}
+            copy={copy}
+          />
+        )}
 
-      {/* Section 3: Property Details */}
-      <PropertyDetails
-        formData={formData}
-        errors={errors}
-        onChange={handleFieldChange}
-        disabled={isGenerating}
-      />
+        {step === 3 && (
+          <RenterDetails
+            formData={formData}
+            errors={errors}
+            onChange={handleFieldChange}
+            copy={copy}
+          />
+        )}
 
-      {/* Section 4: Financial Details */}
-      <FinancialDetails
-        formData={formData}
-        errors={errors}
-        onChange={handleFieldChange}
-        disabled={isGenerating}
-      />
+        {step === 4 && (
+          <PropertyDetails
+            formData={formData}
+            errors={errors}
+            onChange={handleFieldChange}
+            copy={copy}
+          />
+        )}
 
-      {/* Section 5: Document Language */}
-      <LanguageSelector
-        value={formData.language}
-        onChange={(lang) => handleFieldChange('language', lang)}
-        disabled={isGenerating}
-      />
-
-      {/* Actions: Generate and Reset */}
-      <div className="form-actions">
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={handleReset}
-          disabled={isGenerating}
-        >
-          Reset Form / மீட்டமை
-        </button>
-
-        <button
-          type="submit"
-          className="btn btn-primary"
-          disabled={isGenerating}
-        >
-          {isGenerating ? (
-            <>
-              <span className="spinner" aria-hidden="true" />
-              <span>Generating Document...</span>
-            </>
-          ) : (
-            <>
-              <span>Generate Document / ஆவணத்தை உருவாக்கு</span>
-              <span className="btn-arrow" aria-hidden="true">→</span>
-            </>
-          )}
-        </button>
+        {step === 5 && (
+          <ReviewAndDownload
+            formData={formData}
+            onJumpToStep={(target) => {
+              setErrors({});
+              setStep(target);
+              scrollToTop();
+            }}
+            copy={copy}
+          />
+        )}
       </div>
 
-      {/* Download controls */}
-      {generationResult && (
-        <DownloadActions result={generationResult} formData={formData} />
-      )}
-    </form>
+      {/* Bottom Wizard Navigation Bar (Sticky on mobile) */}
+      <div className="wizard-footer-nav">
+        {step > 1 ? (
+          <button
+            type="button"
+            className="btn btn-nav-back"
+            onClick={handleBack}
+          >
+            {copy.backBtn}
+          </button>
+        ) : (
+          <div />
+        )}
+
+        {step < TOTAL_STEPS && (
+          <button
+            type="button"
+            className="btn btn-nav-next"
+            onClick={handleNext}
+          >
+            {copy.nextBtn}
+          </button>
+        )}
+      </div>
+    </div>
   );
 };

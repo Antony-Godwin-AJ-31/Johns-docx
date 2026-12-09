@@ -1,9 +1,11 @@
 /**
- * Form validation for the Rental Agreement Generator.
- * Validates all required template fields.
+ * Form validation for the Tamil Rental Agreement Generator.
+ * Supports both per-step validation (for the 5-step guided wizard)
+ * and full-form validation before document generation.
  */
 
-import type { RentalFormData, ValidationErrors } from '../types/rentalAgreement';
+import type { RentalFormData, UiLanguage, ValidationErrors } from '../types/rentalAgreement';
+import { parseDDMMYYYY } from './templateMappings';
 
 function isNonEmpty(value: string): boolean {
   return typeof value === 'string' && value.trim().length > 0;
@@ -13,6 +15,12 @@ function isPositiveInteger(value: string): boolean {
   if (!value.trim()) return false;
   const num = Number(value);
   return Number.isInteger(num) && num > 0 && num <= Number.MAX_SAFE_INTEGER;
+}
+
+function isValidAge(value: string): boolean {
+  if (!isPositiveInteger(value)) return false;
+  const num = Number(value);
+  return num >= 1 && num <= 120;
 }
 
 function isValidAmount(value: string): boolean {
@@ -28,73 +36,139 @@ export function parseAmount(value: string): number {
   return parseInt(cleaned, 10);
 }
 
-export function validateForm(data: RentalFormData): ValidationErrors {
+/**
+ * Validate a specific wizard step (1 to 4).
+ */
+export function validateStep(
+  step: number,
+  data: RentalFormData,
+  lang: UiLanguage = 'en'
+): ValidationErrors {
   const errors: ValidationErrors = {};
+  const ta = lang === 'ta';
 
-  // Agreement Dates
-  if (!isNonEmpty(data.agreementDate)) {
-    errors.agreementDate = 'Agreement date is required.';
-  }
-  if (!isNonEmpty(data.startDate)) {
-    errors.startDate = 'Agreement start date is required.';
-  }
-  if (!isNonEmpty(data.endDate)) {
-    errors.endDate = 'Agreement end date is required.';
-  }
-
-  // Section A: House Owner Details
-  if (!isNonEmpty(data.ownerName)) {
-    errors.ownerName = 'House owner name is required.';
-  }
-  if (!isNonEmpty(data.ownerAge)) {
-    errors.ownerAge = 'House owner age is required.';
-  } else if (!isPositiveInteger(data.ownerAge)) {
-    errors.ownerAge = 'Age must be a positive whole number.';
-  }
-  if (!isNonEmpty(data.ownerAddress)) {
-    errors.ownerAddress = 'House owner address is required.';
+  if (step === 1) {
+    if (!parseDDMMYYYY(data.agreementDate)) {
+      errors.agreementDate = ta
+        ? 'சரியான ஒப்பந்தத் தேதியைத் தேர்ந்தெடுக்கவும் (DD/MM/YYYY).'
+        : 'Please select a valid Agreement Date (DD/MM/YYYY).';
+    }
+    if (!parseDDMMYYYY(data.startDate)) {
+      errors.startDate = ta
+        ? 'சரியான தொடங்கும் தேதியைத் தேர்ந்தெடுக்கவும் (DD/MM/YYYY).'
+        : 'Please select a valid Start Date (DD/MM/YYYY).';
+    }
+    if (!parseDDMMYYYY(data.endDate)) {
+      errors.endDate = ta
+        ? 'சரியான முடிவடையும் தேதியைத் தேர்ந்தெடுக்கவும் (DD/MM/YYYY).'
+        : 'Please select a valid End Date (DD/MM/YYYY).';
+    }
   }
 
-  // Section B: Renter Details
-  if (!isNonEmpty(data.renterName)) {
-    errors.renterName = 'Renter name is required.';
-  }
-  if (!isNonEmpty(data.renterAge)) {
-    errors.renterAge = 'Renter age is required.';
-  } else if (!isPositiveInteger(data.renterAge)) {
-    errors.renterAge = 'Age must be a positive whole number.';
-  }
-  if (!isNonEmpty(data.renterAddress)) {
-    errors.renterAddress = 'Renter permanent address is required.';
-  }
-  if (!isNonEmpty(data.parentName)) {
-    errors.parentName = "Renter's parent name is required.";
-  }
-
-  // Section C: Rental Property Details
-  if (!isNonEmpty(data.propertyAddress)) {
-    errors.propertyAddress = 'Address of the house to be rented is required.';
-  }
-  if (!data.houseFloor) {
-    errors.houseFloor = 'Please select the floor of the house.';
-  } else if (data.houseFloor === 'Other' && !isNonEmpty(data.customFloor)) {
-    errors.customFloor = 'Please specify the floor.';
+  if (step === 2) {
+    if (!isNonEmpty(data.ownerName) && !isNonEmpty(data.ownerNameTa)) {
+      errors.ownerName = ta
+        ? 'வீட்டு உரிமையாளர் பெயரை உள்ளிடவும்.'
+        : 'Please enter the House Owner name.';
+    }
+    if (!isNonEmpty(data.ownerAge)) {
+      errors.ownerAge = ta
+        ? 'வீட்டு உரிமையாளர் வயதை உள்ளிடவும்.'
+        : 'Please enter the House Owner age.';
+    } else if (!isValidAge(data.ownerAge)) {
+      errors.ownerAge = ta
+        ? 'வயது 1 முதல் 120-க்குள் உள்ள முழு எண்ணாக இருக்க வேண்டும்.'
+        : 'Age must be a whole number between 1 and 120.';
+    }
+    if (!isNonEmpty(data.ownerAddress) && !isNonEmpty(data.ownerAddressTa)) {
+      errors.ownerAddress = ta
+        ? 'வீட்டு உரிமையாளர் முகவரியை உள்ளிடவும்.'
+        : 'Please enter the House Owner address.';
+    }
   }
 
-  // Section D: Financial Details
-  if (!isNonEmpty(data.advanceAmount)) {
-    errors.advanceAmount = 'Advance / security deposit amount is required.';
-  } else if (!isValidAmount(data.advanceAmount)) {
-    errors.advanceAmount = 'Please enter a valid positive whole number amount.';
+  if (step === 3) {
+    if (!isNonEmpty(data.renterName) && !isNonEmpty(data.renterNameTa)) {
+      errors.renterName = ta
+        ? 'வாடகைதாரர் பெயரை உள்ளிடவும்.'
+        : 'Please enter the Tenant name.';
+    }
+    if (!isNonEmpty(data.renterAge)) {
+      errors.renterAge = ta
+        ? 'வாடகைதாரர் வயதை உள்ளிடவும்.'
+        : 'Please enter the Tenant age.';
+    } else if (!isValidAge(data.renterAge)) {
+      errors.renterAge = ta
+        ? 'வயது 1 முதல் 120-க்குள் உள்ள முழு எண்ணாக இருக்க வேண்டும்.'
+        : 'Age must be a whole number between 1 and 120.';
+    }
+    if (!isNonEmpty(data.parentName) && !isNonEmpty(data.parentNameTa)) {
+      errors.parentName = ta
+        ? 'தந்தை அல்லது தாய் பெயரை உள்ளிடவும்.'
+        : 'Please enter Father or Mother name.';
+    }
+    if (!isNonEmpty(data.renterAddress) && !isNonEmpty(data.renterAddressTa)) {
+      errors.renterAddress = ta
+        ? 'வாடகைதாரரின் நிரந்தர முகவரியை உள்ளிடவும்.'
+        : 'Please enter the Tenant permanent address.';
+    }
   }
 
-  if (!isNonEmpty(data.rentAmount)) {
-    errors.rentAmount = 'Monthly rental amount is required.';
-  } else if (!isValidAmount(data.rentAmount)) {
-    errors.rentAmount = 'Please enter a valid positive whole number amount.';
+  if (step === 4) {
+    if (!isNonEmpty(data.propertyAddress) && !isNonEmpty(data.propertyAddressTa)) {
+      errors.propertyAddress = ta
+        ? 'வாடகைக்கு விடப்படும் வீட்டின் முகவரியை உள்ளிடவும்.'
+        : 'Please enter the Rented House address.';
+    }
+    if (!data.houseFloor) {
+      errors.houseFloor = ta
+        ? 'வீட்டின் தளத்தைத் தேர்ந்தெடுக்கவும்.'
+        : 'Please choose the floor of the house.';
+    } else if (
+      data.houseFloor === 'Other' &&
+      !isNonEmpty(data.customFloor) &&
+      !isNonEmpty(data.customFloorTa)
+    ) {
+      errors.customFloor = ta
+        ? 'தளத்தின் பெயரை உள்ளிடவும்.'
+        : 'Please enter the floor name.';
+    }
+    if (!isNonEmpty(data.advanceAmount)) {
+      errors.advanceAmount = ta
+        ? 'முன்பணத் தொகையை உள்ளிடவும்.'
+        : 'Please enter the Advance / Deposit amount.';
+    } else if (!isValidAmount(data.advanceAmount)) {
+      errors.advanceAmount = ta
+        ? 'சரியான முழு ரூபாய் தொகையை உள்ளிடவும்.'
+        : 'Please enter a valid whole Rupee amount.';
+    }
+    if (!isNonEmpty(data.rentAmount)) {
+      errors.rentAmount = ta
+        ? 'மாத வாடகைத் தொகையை உள்ளிடவும்.'
+        : 'Please enter the Monthly Rent amount.';
+    } else if (!isValidAmount(data.rentAmount)) {
+      errors.rentAmount = ta
+        ? 'சரியான முழு ரூபாய் தொகையை உள்ளிடவும்.'
+        : 'Please enter a valid whole Rupee amount.';
+    }
   }
 
   return errors;
+}
+
+/**
+ * Validate the entire form across all steps.
+ */
+export function validateForm(
+  data: RentalFormData,
+  lang: UiLanguage = 'en'
+): ValidationErrors {
+  return {
+    ...validateStep(1, data, lang),
+    ...validateStep(2, data, lang),
+    ...validateStep(3, data, lang),
+    ...validateStep(4, data, lang),
+  };
 }
 
 export function isFormValid(errors: ValidationErrors): boolean {

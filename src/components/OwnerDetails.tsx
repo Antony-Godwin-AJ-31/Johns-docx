@@ -1,11 +1,19 @@
 import React from 'react';
-import type { RentalFormData, ValidationErrors } from '../types/rentalAgreement';
+import type { UiCopy } from '../lib/i18n';
+import { OWNER_SALUTATION_OPTIONS } from '../types/rentalAgreement';
+import type {
+  OwnerSalutationOption,
+  RentalFormData,
+  ValidationErrors,
+} from '../types/rentalAgreement';
+import { TamilTextField } from './TamilTextField';
 
 interface OwnerDetailsProps {
   formData: RentalFormData;
   errors: ValidationErrors;
   onChange: <K extends keyof RentalFormData>(field: K, value: RentalFormData[K]) => void;
   disabled?: boolean;
+  copy: UiCopy;
 }
 
 export const OwnerDetails: React.FC<OwnerDetailsProps> = ({
@@ -13,76 +21,114 @@ export const OwnerDetails: React.FC<OwnerDetailsProps> = ({
   errors,
   onChange,
   disabled = false,
+  copy,
 }) => {
+  const handleOwnerAddressChange = (val: string) => {
+    onChange('ownerAddress', val);
+    if (formData.sameAsOwnerAddress) {
+      onChange('propertyAddress', val);
+    }
+  };
+
+  const handleOwnerAddressTaChange = (taVal: string) => {
+    onChange('ownerAddressTa', taVal);
+    if (formData.sameAsOwnerAddress) {
+      onChange('propertyAddressTa', taVal);
+    }
+  };
+
   return (
-    <div className="form-section">
-      <h2 className="section-title">
-        <span className="section-number">1</span> House Owner Details / வீட்டு உரிமையாளர் விவரங்கள்
-      </h2>
-
-      <div className="form-grid">
-        <div className="form-group">
-          <label htmlFor="ownerName" className="form-label">
-            House Owner Name / உரிமையாளர் பெயர் <span className="required-star">*</span>
-          </label>
-          <input
-            id="ownerName"
-            type="text"
-            className={`form-input ${errors.ownerName ? 'input-error' : ''}`}
-            placeholder="e.g. S. Ramanathan / எஸ். ராமநாதன்"
-            value={formData.ownerName}
-            onChange={(e) => onChange('ownerName', e.target.value)}
-            disabled={disabled}
-            autoComplete="name"
-          />
-          {errors.ownerName && (
-            <p className="error-message" role="alert">
-              {errors.ownerName}
-            </p>
-          )}
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="ownerAge" className="form-label">
-            House Owner Age / வயது <span className="required-star">*</span>
-          </label>
-          <input
-            id="ownerAge"
-            type="number"
-            min="18"
-            max="120"
-            className={`form-input ${errors.ownerAge ? 'input-error' : ''}`}
-            placeholder="e.g. 52"
-            value={formData.ownerAge}
-            onChange={(e) => onChange('ownerAge', e.target.value)}
-            disabled={disabled}
-          />
-          {errors.ownerAge && (
-            <p className="error-message" role="alert">
-              {errors.ownerAge}
-            </p>
-          )}
+    <div className="wizard-card">
+      <div className="wizard-card-header">
+        <span className="step-icon" aria-hidden="true">🏠</span>
+        <div>
+          <h2 className="section-title">{copy.ownerTitle}</h2>
+          <p className="section-help">{copy.ownerHelp}</p>
         </div>
       </div>
 
-      <div className="form-group full-width">
-        <label htmlFor="ownerAddress" className="form-label">
-          House Owner Permanent Address / உரிமையாளர் முகவரி <span className="required-star">*</span>
-        </label>
-        <textarea
+      <div className="stack-lg">
+        {/* Owner Salutation Tap Buttons */}
+        <div className="form-group">
+          <span className="form-label">
+            {copy.salutationLabel} <span className="required-star">*</span>
+          </span>
+          <div className="choice-grid choice-grid-2" role="radiogroup" aria-label={copy.salutationLabel}>
+            {OWNER_SALUTATION_OPTIONS.map((sal: OwnerSalutationOption) => {
+              const selected = formData.ownerSalutation === sal;
+              const tamilSal = sal === 'Mr.' ? 'திரு.' : 'திருமதி.';
+              return (
+                <button
+                  key={sal}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={`choice-btn ${selected ? 'choice-btn-active' : ''}`}
+                  onClick={() => onChange('ownerSalutation', sal)}
+                  disabled={disabled}
+                >
+                  <span className="choice-main">{tamilSal}</span>
+                  <span className="choice-sub">{sal}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Owner Name + Age */}
+        <div className="form-grid-name-age">
+          <TamilTextField
+            id="ownerName"
+            label={copy.ownerNameLabel}
+            placeholder={copy.ownerNamePlaceholder}
+            value={formData.ownerName}
+            tamilValue={formData.ownerNameTa}
+            onChangeValue={(v) => onChange('ownerName', v)}
+            onChangeTamilValue={(v) => onChange('ownerNameTa', v)}
+            error={errors.ownerName}
+            disabled={disabled}
+            copy={copy}
+          />
+
+          <div className="form-group">
+            <label htmlFor="ownerAge" className="form-label">
+              {copy.ageLabel} <span className="required-star">*</span>
+            </label>
+            <input
+              id="ownerAge"
+              type="number"
+              inputMode="numeric"
+              min="1"
+              max="120"
+              className={`form-input ${errors.ownerAge ? 'input-error' : ''}`}
+              placeholder={copy.agePlaceholder}
+              value={formData.ownerAge}
+              onChange={(e) => onChange('ownerAge', e.target.value)}
+              disabled={disabled}
+            />
+            {errors.ownerAge && (
+              <p className="error-message" role="alert">
+                {errors.ownerAge}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Owner Address */}
+        <TamilTextField
           id="ownerAddress"
-          rows={3}
-          className={`form-textarea ${errors.ownerAddress ? 'input-error' : ''}`}
-          placeholder="Enter complete residential address with door no, street, area, city, pincode"
+          label={copy.ownerAddressLabel}
+          placeholder={copy.ownerAddressPlaceholder}
           value={formData.ownerAddress}
-          onChange={(e) => onChange('ownerAddress', e.target.value)}
+          tamilValue={formData.ownerAddressTa}
+          onChangeValue={handleOwnerAddressChange}
+          onChangeTamilValue={handleOwnerAddressTaChange}
+          error={errors.ownerAddress}
+          multiline
+          rows={3}
           disabled={disabled}
+          copy={copy}
         />
-        {errors.ownerAddress && (
-          <p className="error-message" role="alert">
-            {errors.ownerAddress}
-          </p>
-        )}
       </div>
     </div>
   );

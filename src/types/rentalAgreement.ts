@@ -1,85 +1,70 @@
 /**
- * Type definitions for the Rental Agreement Generator.
- * Updated to reflect all user-fillable fields identified in the template.
+ * Type definitions for the Tamil Rental Agreement Generator.
+ * Matches all user-fillable fields in Tempate/Rental document template Tamil.pdf.
  */
 
-export type DocumentLanguage = 'english' | 'tamil' | 'both';
+export type UiLanguage = 'en' | 'ta';
 
 export const FLOOR_OPTIONS = [
-  'Ground Floor',
   'First Floor',
   'Second Floor',
   'Third Floor',
+  'Ground Floor',
   'Other',
 ] as const;
 
 export type FloorOption = (typeof FLOOR_OPTIONS)[number];
 
-export const SALUTATION_OPTIONS = ['Mr.', 'Mrs.', 'Ms.'] as const;
-export type SalutationOption = (typeof SALUTATION_OPTIONS)[number];
+export const OWNER_SALUTATION_OPTIONS = ['Mr.', 'Mrs.'] as const;
+export type OwnerSalutationOption = (typeof OWNER_SALUTATION_OPTIONS)[number];
+
+export const RENTER_SALUTATION_OPTIONS = ['Mr.', 'Mrs.', 'Ms.'] as const;
+export type RenterSalutationOption = (typeof RENTER_SALUTATION_OPTIONS)[number];
+
+export type RelationshipOption = 'son' | 'daughter';
 
 export interface RentalFormData {
-  // Agreement Date & Duration
-  agreementDate: string; // YYYY-MM-DD
-  startDate: string;     // YYYY-MM-DD
-  endDate: string;       // YYYY-MM-DD
+  // Step 1: Agreement Dates (stored as DD/MM/YYYY)
+  agreementDate: string;
+  startDate: string;
+  endDate: string;
 
-  // Section A: House Owner Details
+  // Step 2: House Owner Details
+  ownerSalutation: OwnerSalutationOption;
   ownerName: string;
+  ownerNameTa: string;
   ownerAge: string;
   ownerAddress: string;
+  ownerAddressTa: string;
 
-  // Section B: Renter Details
-  renterSalutation: SalutationOption;
+  // Step 3: Renter (Tenant) Details
+  renterSalutation: RenterSalutationOption;
   renterName: string;
+  renterNameTa: string;
   renterAge: string;
-  renterAddress: string;
-  parentSalutation: SalutationOption;
+  renterRelationship: RelationshipOption;
+  parentSalutation: OwnerSalutationOption;
   parentName: string;
+  parentNameTa: string;
+  renterAddress: string;
+  renterAddressTa: string;
 
-  // Section C: Rental Property Details
+  // Step 4: House & Rent Details
   propertyAddress: string;
+  propertyAddressTa: string;
+  sameAsOwnerAddress: boolean;
   houseFloor: FloorOption | '';
   customFloor: string;
-
-  // Section D: Financial Details
+  customFloorTa: string;
   advanceAmount: string;
   rentAmount: string;
-
-  // Section E: Document Language
-  language: DocumentLanguage;
 }
-
-export const INITIAL_FORM_DATA: RentalFormData = {
-  agreementDate: new Date().toISOString().split('T')[0],
-  startDate: new Date().toISOString().split('T')[0],
-  endDate: new Date(new Date().setMonth(new Date().getMonth() + 11)).toISOString().split('T')[0],
-  ownerName: '',
-  ownerAge: '',
-  ownerAddress: '',
-  renterSalutation: 'Mr.',
-  renterName: '',
-  renterAge: '',
-  renterAddress: '',
-  parentSalutation: 'Mr.',
-  parentName: '',
-  propertyAddress: '',
-  houseFloor: '',
-  customFloor: '',
-  advanceAmount: '',
-  rentAmount: '',
-  language: 'english',
-};
 
 export type ValidationErrors = Partial<Record<keyof RentalFormData, string>>;
 
 export interface GenerationResult {
   success: boolean;
-  englishBlob?: Blob;
   tamilBlob?: Blob;
-  englishFilename?: string;
   tamilFilename?: string;
   error?: string;
-  englishError?: string;
-  tamilError?: string;
 }
