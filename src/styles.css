@@ -775,6 +775,36 @@ body {
   opacity: 0.9;
 }
 
+.preview-action-row {
+  margin-bottom: 1.25rem;
+}
+
+.btn-preview-outline {
+  width: 100%;
+  background-color: #ffffff;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-preview-outline:hover {
+  background-color: var(--color-primary-light);
+}
+
+.alert-success {
+  background-color: var(--color-success-bg);
+  border: 2px solid var(--color-success-border);
+  color: #14532d;
+  font-weight: 600;
+}
+
+.pdf-offscreen-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
 .stamp-tip-box {
   display: flex;
   align-items: flex-start;

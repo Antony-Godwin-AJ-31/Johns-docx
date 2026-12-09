@@ -74,8 +74,11 @@ export interface UiCopy {
   reviewHelp: string;
   downloadPdfBtn: string;
   downloadPdfSub: string;
+  generatingPdf: string;
   downloadWordBtn: string;
   downloadWordSub: string;
+  previewAgreementBtn: string;
+  downloadedSuccess: string;
   stampPaperTip: string;
   generatingWord: string;
   printModalTitle: string;
@@ -150,16 +153,19 @@ const EN_COPY: UiCopy = {
   reviewTitle: 'Check Details & Save Agreement',
   reviewHelp:
     'Please check all Tamil details below. Everything is formatted cleanly into 3 pages with stamp paper space on Page 1.',
-  downloadPdfBtn: 'Print / Save as PDF',
-  downloadPdfSub: 'Exact 3-page layout with stamp paper top space',
+  downloadPdfBtn: 'Download PDF (.pdf)',
+  downloadPdfSub: '1-click download — exact 3-page layout with stamp paper top space',
+  generatingPdf: 'Creating 3-page PDF...',
   downloadWordBtn: 'Download Word File (.docx)',
   downloadWordSub: 'Editable Microsoft Word Tamil document',
+  previewAgreementBtn: 'Preview 3-Page Agreement / Print',
+  downloadedSuccess: 'Downloaded successfully',
   stampPaperTip:
-    'Printing Tip: Page 1 leaves blank space at the top for Stamp Paper. Page 2 always begins with "நிபந்தனைகள்". Choose "Save as PDF" or select your printer.',
+    'Printing Tip: Page 1 leaves blank space at the top for Stamp Paper. Page 2 always begins with "நிபந்தனைகள்".',
   generatingWord: 'Preparing Word file...',
   printModalTitle: '3-Page Tamil Rental Agreement Preview',
-  printModalSub: 'Choose "Save as PDF" or print directly on A4 / Stamp Paper.',
-  printNowBtn: 'Print / Save PDF Now',
+  printModalSub: 'Download as PDF directly or print on A4 / Stamp Paper.',
+  printNowBtn: 'Print',
   closeBtn: 'Close',
   resetConfirm: 'Clear all entered details and start a new agreement?',
   footerNote: 'Tamil Rental Agreement Helper • Private & Free • Stays on your device',
@@ -229,16 +235,19 @@ const TA_COPY: UiCopy = {
   reviewTitle: 'விவரங்களைச் சரிபார்த்து பதிவிறக்கவும்',
   reviewHelp:
     'கீழே உள்ள தமிழ் விவரங்களைச் சரிபார்க்கவும். முத்திரைத் தாள் இடைவெளியுடன் சரியாக 3 பக்கங்களில் அமைக்கப்பட்டுள்ளது.',
-  downloadPdfBtn: 'அச்சிடு / PDF ஆக சேமி',
-  downloadPdfSub: 'முத்திரைத் தாள் இடைவெளியுடன் 3 பக்க PDF வடிவம்',
+  downloadPdfBtn: 'PDF பதிவிறக்கு (.pdf)',
+  downloadPdfSub: 'ஒரே கிளிக்கில் 3 பக்க PDF — முத்திரைத் தாள் இடைவெளியுடன்',
+  generatingPdf: '3 பக்க PDF தயாராகிறது...',
   downloadWordBtn: 'Word கோப்பைப் பதிவிறக்கு (.docx)',
   downloadWordSub: 'திருத்தக்கூடிய தமிழ் Word ஆவணம்',
+  previewAgreementBtn: '3 பக்க ஒப்பந்தத்தைப் பார்வையிடு / அச்சிடு',
+  downloadedSuccess: 'வெற்றிகரமாகப் பதிவிறக்கப்பட்டது',
   stampPaperTip:
     'குறிப்பு: முதல் பக்கத்தின் மேல் பகுதி முத்திரைத் தாளுக்காக காலியாக விடப்பட்டுள்ளது. இரண்டாம் பக்கம் எப்போதும் "நிபந்தனைகள்" எனத் தொடங்கும்.',
   generatingWord: 'Word கோப்பு தயாராகிறது...',
   printModalTitle: '3 பக்க தமிழ் வாடகை ஒப்பந்த முன்னோட்டம்',
-  printModalSub: '"Save as PDF" தேர்ந்தெடுத்து சேமிக்கவும் அல்லது நேரடியாக அச்சிடவும்.',
-  printNowBtn: 'இப்போது அச்சிடு / PDF சேமி',
+  printModalSub: 'PDF ஆக நேரடியாகப் பதிவிறக்கவும் அல்லது அச்சிடவும்.',
+  printNowBtn: 'அச்சிடு',
   closeBtn: 'மூடு',
   resetConfirm: 'உள்ளிட்ட அனைத்து விவரங்களையும் அழித்து புதிதாகத் தொடங்கவா?',
   footerNote: 'தமிழ் வாடகை ஒப்பந்த உதவி • பாதுகாப்பானது • உங்கள் சாதனத்திலேயே செயல்படும்',

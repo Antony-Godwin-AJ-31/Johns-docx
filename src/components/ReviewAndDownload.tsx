@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { UiCopy } from '../lib/i18n';
 import {
   buildTamilTemplateData,
   downloadDocument,
   generateTamilDocument,
 } from '../lib/generateDocument';
+import { downloadTamilPdf } from '../lib/generatePdf';
 import type { RentalFormData } from '../types/rentalAgreement';
-import { PrintableDocument } from './PrintableDocument';
+import { PrintableDocument, TamilAgreementPages } from './PrintableDocument';
 
 interface ReviewAndDownloadProps {
   formData: RentalFormData;
@@ -19,25 +20,47 @@ export const ReviewAndDownload: React.FC<ReviewAndDownloadProps> = ({
   onJumpToStep,
   copy,
 }) => {
+  const offscreenPdfRef = useRef<HTMLDivElement | null>(null);
   const [showPrintModal, setShowPrintModal] = useState(false);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
   const [isDownloadingWord, setIsDownloadingWord] = useState(false);
-  const [wordError, setWordError] = useState<string | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [downloadSuccess, setDownloadSuccess] = useState<string | null>(null);
 
   const data = buildTamilTemplateData(formData);
 
+  const handleDownloadPdf = async () => {
+    if (isDownloadingPdf || !offscreenPdfRef.current) return;
+    setDownloadError(null);
+    setDownloadSuccess(null);
+    setIsDownloadingPdf(true);
+    try {
+      const filename = await downloadTamilPdf(offscreenPdfRef.current);
+      setDownloadSuccess(filename);
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error ? err.message : 'Could not create the PDF document.'
+      );
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
+
   const handleDownloadWord = async () => {
     if (isDownloadingWord) return;
-    setWordError(null);
+    setDownloadError(null);
+    setDownloadSuccess(null);
     setIsDownloadingWord(true);
     try {
       const result = await generateTamilDocument(formData);
       if (result.success && result.tamilBlob && result.tamilFilename) {
         downloadDocument(result.tamilBlob, result.tamilFilename);
+        setDownloadSuccess(result.tamilFilename);
       } else {
-        setWordError(result.error || 'Could not create the Word document.');
+        setDownloadError(result.error || 'Could not create the Word document.');
       }
     } catch (err) {
-      setWordError(
+      setDownloadError(
         err instanceof Error ? err.message : 'Could not create the Word document.'
       );
     } finally {
@@ -56,16 +79,19 @@ export const ReviewAndDownload: React.FC<ReviewAndDownloadProps> = ({
           </div>
         </div>
 
-        {/* Primary Action Buttons right at top for effortless access */}
+        {/* 1-Click Direct Download Buttons */}
         <div className="final-actions-grid">
           <button
             type="button"
             className="btn-big-action btn-big-pdf"
-            onClick={() => setShowPrintModal(true)}
+            onClick={handleDownloadPdf}
+            disabled={isDownloadingPdf}
           >
-            <span className="btn-big-icon" aria-hidden="true">🖨️</span>
+            <span className="btn-big-icon" aria-hidden="true">⬇️</span>
             <span className="btn-big-text">
-              <span className="btn-big-title">{copy.downloadPdfBtn}</span>
+              <span className="btn-big-title">
+                {isDownloadingPdf ? copy.generatingPdf : copy.downloadPdfBtn}
+              </span>
               <span className="btn-big-sub">{copy.downloadPdfSub}</span>
             </span>
           </button>
@@ -86,10 +112,30 @@ export const ReviewAndDownload: React.FC<ReviewAndDownloadProps> = ({
           </button>
         </div>
 
-        {wordError && (
-          <div className="alert alert-error" role="alert" style={{ marginTop: '1rem' }}>
+        {/* Secondary Preview / Print Button */}
+        <div className="preview-action-row">
+          <button
+            type="button"
+            className="btn btn-preview-outline"
+            onClick={() => setShowPrintModal(true)}
+          >
+            👁️ {copy.previewAgreementBtn}
+          </button>
+        </div>
+
+        {downloadSuccess && (
+          <div className="alert alert-success" role="status" style={{ marginBottom: '1rem' }}>
+            <span className="alert-icon">✅</span>
+            <p>
+              {copy.downloadedSuccess}: <strong>{downloadSuccess}</strong>
+            </p>
+          </div>
+        )}
+
+        {downloadError && (
+          <div className="alert alert-error" role="alert" style={{ marginBottom: '1rem' }}>
             <span className="alert-icon">⚠️</span>
-            <p>{wordError}</p>
+            <p>{downloadError}</p>
           </div>
         )}
 
@@ -219,6 +265,15 @@ export const ReviewAndDownload: React.FC<ReviewAndDownloadProps> = ({
             </dl>
           </div>
         </div>
+      </div>
+
+      {/* Off-screen exact 3-page A4 host for instant 1-click PDF generation */}
+      <div
+        className="pdf-offscreen-host no-print"
+        aria-hidden="true"
+        ref={offscreenPdfRef}
+      >
+        <TamilAgreementPages formData={formData} />
       </div>
 
       {showPrintModal && (
