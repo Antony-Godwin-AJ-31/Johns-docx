@@ -14,9 +14,9 @@ interface TamilAgreementPagesProps {
  *
  * Layout guarantees:
  * - Strictly 3 A4 pages (zero spillover onto Page 4).
- * - Page 1: Blank top stamp paper space + Title + Paragraphs 1, 2, 3.
- * - Page 2: ALWAYS starts with "நிபந்தனைகள்" + Clauses 1–7.
- * - Page 3: Clauses 8–11 + Closing recital + Signatures + "சாட்சிகள்" (1 & 2).
+ * - Page 1: Unchanged — blank top stamp paper space + Title + Paragraphs 1, 2, 3.
+ * - Page 2: ALWAYS starts with "நிபந்தனைகள்" + Clauses 1–9 (balanced, centered margins).
+ * - Page 3: Clauses 10–11 + Closing recital + Signatures + "சாட்சிகள்" (1 & 2).
  */
 export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
   formData,
@@ -27,6 +27,7 @@ export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
     <div className="agreement-paper tamil-doc">
       {/* =============================================================
           PAGE 1: Blank top space for Stamp Paper + Title + 3 Paragraphs
+          (Kept exact & unchanged as approved)
          ============================================================= */}
       <section className="a4-page a4-page-1">
         <div className="stamp-paper-spacer" />
@@ -58,9 +59,10 @@ export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
       </section>
 
       {/* =============================================================
-          PAGE 2: ALWAYS starts with "நிபந்தனைகள்" + Clauses 1 to 7
+          PAGE 2: ALWAYS starts with "நிபந்தனைகள்" + Clauses 1 to 9
+          (Centered symmetric margins, airy line spacing, zero overflow)
          ============================================================= */}
-      <section className="a4-page a4-page-2">
+      <section className="a4-page a4-page-2 a4-page-body">
         <h2 className="doc-heading-left">நிபந்தனைகள்</h2>
 
         <ol className="doc-clause-list" start={1}>
@@ -104,19 +106,20 @@ export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
             தொகையை நிர்ணயித்துக்கொண்டு புதிய ஒப்பந்தப் பத்திரம் எழுதிக்கொள்ளலாம்.
           </li>
           <li>ஒரு வீட்டிற்கு ஒரு வாகனம் மட்டுமே அனுமதிக்கப்படும்.</li>
-        </ol>
-      </section>
-
-      {/* =============================================================
-          PAGE 3: Clauses 8 to 11 + Closing + Signatures + சாட்சிகள்
-         ============================================================= */}
-      <section className="a4-page a4-page-3">
-        <ol className="doc-clause-list" start={8}>
           <li>மாதந்தோறும் ரூ.500/- பராமரிப்புக் கட்டணம் செலுத்தப்பட வேண்டும்.</li>
           <li>
             தினமும் மாலை 6:00 மணி முதல் இரவு 9:30 மணி வரை வாசல் விளக்கு எரிய
             வேண்டும்.
           </li>
+        </ol>
+      </section>
+
+      {/* =============================================================
+          PAGE 3: Clauses 10 to 11 + Closing + Signatures + சாட்சிகள்
+          (Centered symmetric margins, spacious & cleanly contained)
+         ============================================================= */}
+      <section className="a4-page a4-page-3 a4-page-body">
+        <ol className="doc-clause-list doc-clause-list-p3" start={10}>
           <li>
             இரண்டாம் தரப்பினர் வீட்டைக் காலி செய்ய விரும்பினாலும் அல்லது முதல்
             தரப்பினர் வீட்டைக் காலி செய்யுமாறு இரண்டாம் தரப்பினரிடம்
@@ -135,7 +138,7 @@ export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
           </li>
         </ol>
 
-        <p className="doc-para doc-closing-para">
+        <p className="doc-para-body doc-closing-para">
           இவ்வாறு முதல் மற்றும் இரண்டாம் தரப்பினர் மேற்கண்ட நிபந்தனைகளுக்கு
           மனப்பூர்வமாகச் சம்மதித்து, கீழ்க்கண்ட சாட்சிகளின் முன்னிலையில் இந்த வாடகை
           ஒப்பந்தப் பத்திரத்தை எழுதிக்கொண்டனர்.
@@ -145,24 +148,42 @@ export const TamilAgreementPages: React.FC<TamilAgreementPagesProps> = ({
           <div className="sig-col">
             <div className="sig-party">முதல் தரப்பினர்</div>
             <div className="sig-role">(வீட்டு உரிமையாளர்)</div>
-            <div className="sig-line">கையொப்பம்: ________________</div>
+            <div className="sig-line-row">
+              <span>கையொப்பம்:</span>
+              <span className="fill-line" />
+            </div>
           </div>
           <div className="sig-col">
             <div className="sig-party">இரண்டாம் தரப்பினர்</div>
             <div className="sig-role">(வீட்டு வாடகைதாரர்)</div>
-            <div className="sig-line">கையொப்பம்: ________________</div>
+            <div className="sig-line-row">
+              <span>கையொப்பம்:</span>
+              <span className="fill-line" />
+            </div>
           </div>
         </div>
 
         <div className="witness-block">
           <h3 className="witness-heading">சாட்சிகள்</h3>
-          <div className="witness-row">
-            <span>1. பெயர்: ________________________</span>
-            <span>கையொப்பம்: ________________</span>
+          <div className="witness-grid-row">
+            <div className="witness-field">
+              <span>1. பெயர்:</span>
+              <span className="fill-line" />
+            </div>
+            <div className="witness-field">
+              <span>கையொப்பம்:</span>
+              <span className="fill-line" />
+            </div>
           </div>
-          <div className="witness-row">
-            <span>2. பெயர்: ________________________</span>
-            <span>கையொப்பம்: ________________</span>
+          <div className="witness-grid-row">
+            <div className="witness-field">
+              <span>2. பெயர்:</span>
+              <span className="fill-line" />
+            </div>
+            <div className="witness-field">
+              <span>கையொப்பம்:</span>
+              <span className="fill-line" />
+            </div>
           </div>
         </div>
       </section>

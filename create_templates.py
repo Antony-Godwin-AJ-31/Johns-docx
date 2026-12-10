@@ -118,17 +118,17 @@ def create_tamil_template(output_path):
     doc.add_page_break()
 
     # =========================================================================
-    # PAGE 2: நிபந்தனைகள் + Clauses 1 to 7
+    # PAGE 2: நிபந்தனைகள் + Clauses 1 to 9 (balanced & airy)
     # =========================================================================
     add_styled_paragraph(
         doc,
         "நிபந்தனைகள்",
         font_name=font_name,
-        size=12.5,
+        size=13,
         bold=True,
         underline=True,
         align=WD_ALIGN_PARAGRAPH.LEFT,
-        line_spacing=1.15,
+        line_spacing=1.2,
         space_after=12,
     )
 
@@ -168,6 +168,8 @@ def create_tamil_template(output_path):
             "பத்திரம் எழுதிக்கொள்ளலாம்."
         ),
         "7. ஒரு வீட்டிற்கு ஒரு வாகனம் மட்டுமே அனுமதிக்கப்படும்.",
+        "8. மாதந்தோறும் ரூ.500/- பராமரிப்புக் கட்டணம் செலுத்தப்பட வேண்டும்.",
+        "9. தினமும் மாலை 6:00 மணி முதல் இரவு 9:30 மணி வரை வாசல் விளக்கு எரிய வேண்டும்.",
     ]
 
     for clause in clauses_page_2:
@@ -175,22 +177,21 @@ def create_tamil_template(output_path):
             doc,
             clause,
             font_name=font_name,
-            size=10.5,
-            line_spacing=1.24,
+            size=10.2,
+            align=WD_ALIGN_PARAGRAPH.LEFT,
+            line_spacing=1.35,
             space_after=8,
             left_indent=0.28,
             first_line_indent=-0.28,
         )
 
-    # Mandatory Page Break -> Page 3 starts with Clause 8
+    # Mandatory Page Break -> Page 3 starts with Clause 10
     doc.add_page_break()
 
     # =========================================================================
-    # PAGE 3: Clauses 8 to 11 + Closing + Signatures + சாட்சிகள்
+    # PAGE 3: Clauses 10 to 11 + Closing + Signatures + சாட்சிகள்
     # =========================================================================
     clauses_page_3 = [
-        "8. மாதந்தோறும் ரூ.500/- பராமரிப்புக் கட்டணம் செலுத்தப்பட வேண்டும்.",
-        "9. தினமும் மாலை 6:00 மணி முதல் இரவு 9:30 மணி வரை வாசல் விளக்கு எரிய வேண்டும்.",
         (
             "10. இரண்டாம் தரப்பினர் வீட்டைக் காலி செய்ய விரும்பினாலும் அல்லது முதல் தரப்பினர் வீட்டைக் "
             "காலி செய்யுமாறு இரண்டாம் தரப்பினரிடம் கேட்டுக்கொண்டாலும், இரு தரப்பினரும் குறைந்தபட்சம் "
@@ -209,9 +210,10 @@ def create_tamil_template(output_path):
             doc,
             clause,
             font_name=font_name,
-            size=10.5,
-            line_spacing=1.24,
-            space_after=8,
+            size=10.4,
+            align=WD_ALIGN_PARAGRAPH.LEFT,
+            line_spacing=1.38,
+            space_after=11,
             left_indent=0.32,
             first_line_indent=-0.32,
         )
